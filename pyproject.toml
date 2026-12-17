@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runtime-watchdog"
+version = "1.0.0"
+description = "Linux kernel auditd runtime syscall sensor with SHA-256 hash-chained forensic logging and MITRE ATT&CK anomaly detection"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Not Disclose"}
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
