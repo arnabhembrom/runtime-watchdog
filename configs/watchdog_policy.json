@@ -1,0 +1,9 @@
+{
+  "policy_version": "1.0.0",
+  "host_scope": "seclab01",
+  "trusted_bin_prefixes": ["/usr/bin/", "/bin/", "/usr/sbin/", "/sbin/", "/usr/local/bin/"],
+  "suspicious_exec_prefixes": ["/tmp/", "/var/tmp/", "/dev/shm/", "/run/shm/", "memfd:"],
+  "high_risk_shells": ["sh", "bash", "dash", "zsh", "python3", "perl", "nc", "ncat", "socat", "curl", "wget"],
+  "service_accounts_no_shell": ["www-data", "postgres", "mysql", "redis", "nobody", "daemon"],
+  "sensitive_watch_paths": ["/etc/passwd", "/etc/shadow", "/etc/sudoers", "/etc/ssh/sshd_config", "/var/log/audit/audit.log"]
+}
