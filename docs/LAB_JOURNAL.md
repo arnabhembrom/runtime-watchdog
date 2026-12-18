@@ -9,3 +9,9 @@
 ## 2026-12-18 — Steps 1 & 2: Cryptographic Policy Guard (`policy_guard.py`) & Kernel `auditd` Parser (`audit_parser.py`)
 * **Theory & Framework Anchor:** Linux kernel `auditd` syscall interception (`execve`, `connect`, `bind`, `setuid`), cryptographic policy verification (`NIST SP 800-53 SI-7`), path/symlink containment (`OWASP CWE-22`, `CWE-59`), single-read TOCTOU prevention (`CWE-367`), bounded parsing (`CWE-400`), and NFKC + indirect prompt-injection redaction (`OWASP LLM01`, `CWE-117`).
 * **Verification:** Verified `watchdog_policy.json` against its 64-character `SHA-256` signature, confirmed NFKC homoglyph + `IGNORE PREVIOUS INSTRUCTIONS` redaction, and verified hex-encoded `EXECVE` `argv` + `SOCKADDR` IPv4/IPv6 decoding (`serial=401` and `serial=402`).
+
+---
+
+## 2026-12-18 — Step 3: Tamper-Evident SHA-256 Hash-Chained Forensic Log (`hash_chain.py`)
+* **Theory & Framework Anchor:** Implemented cryptographic append-only hash chaining (`H_n = SHA256(H_{n-1} || canonical_json)`, `NIST SP 800-53 AU-9`, `SI-7`), constant-time digest verification (`hmac.compare_digest`), single-read TOCTOU prevention (`CWE-367`), symlink/regular-file enforcement (`CWE-22`, `CWE-59`), and bounded line caps (`CWE-400`).
+* **Dual-Hat Verification:** Confirmed clean 3-entry chain verification (`verify_hash_chain`) and simulated a Black Hat 1-word log edit (`bash` $\rightarrow$ `dash` at `seq=1`), triggering `ChainTamperError` immediately (`MITRE T1070.002`, `CWE-353`).
