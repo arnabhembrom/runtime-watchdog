@@ -1,0 +1,117 @@
+{
+  "tool": "runtime-watchdog",
+  "version": "1.0.0",
+  "host_scope": "seclab01",
+  "total_events_parsed": 228,
+  "alerts_triggered": 8,
+  "forensic_chain": {
+    "verified_entries": 228,
+    "tip_sha256": "17c0736fee5450abb62d1b857643f68c5c4c681de9d074f86cfd84d7b0fddc08"
+  },
+  "alerts": [
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "364",
+      "timestamp": "1797624041.208",
+      "uid": 1000,
+      "euid": 1000,
+      "pid": 10283,
+      "exe": "/usr/lib/cargo/bin/coreutils/chmod",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/coreutils/chmod (chmod +x /tmp/sim_beacon.sh)"
+    },
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "365",
+      "timestamp": "1797624041.210",
+      "uid": 0,
+      "euid": 0,
+      "pid": 10284,
+      "exe": "/usr/lib/cargo/bin/coreutils/cat",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/coreutils/cat (cat /etc/audit/rules.d/audit.rules)"
+    },
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "411",
+      "timestamp": "1797624179.703",
+      "uid": 0,
+      "euid": 0,
+      "pid": 10712,
+      "exe": "/usr/lib/cargo/bin/coreutils/mktemp",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/coreutils/mktemp (mktemp /tmp/aurules.XXXXXXXX)"
+    },
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "412",
+      "timestamp": "1797624179.707",
+      "uid": 1000,
+      "euid": 0,
+      "pid": 10715,
+      "exe": "/usr/lib/cargo/bin/sudo",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/sudo (sudo auditctl -l)"
+    },
+    {
+      "rule_id": "RW-003",
+      "severity": "CRITICAL",
+      "mitre_id": "T1548.001",
+      "nist_id": "AC-6(5)",
+      "serial_id": "412",
+      "timestamp": "1797624179.707",
+      "uid": 1000,
+      "euid": 0,
+      "pid": 10715,
+      "exe": "/usr/lib/cargo/bin/sudo",
+      "summary": "Privilege escalation uid=1000 -> euid=0 via /usr/lib/cargo/bin/sudo"
+    },
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "421",
+      "timestamp": "1797624179.712",
+      "uid": 0,
+      "euid": 0,
+      "pid": 10719,
+      "exe": "/usr/lib/cargo/bin/coreutils/ls",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/coreutils/ls (/bin/ls -1v /etc/audit/rules.d)"
+    },
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "430",
+      "timestamp": "1797624179.716",
+      "uid": 0,
+      "euid": 0,
+      "pid": 10723,
+      "exe": "/usr/lib/cargo/bin/coreutils/cat",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/coreutils/cat (cat /etc/audit/rules.d/audit.rules)"
+    },
+    {
+      "rule_id": "RW-001",
+      "severity": "HIGH",
+      "mitre_id": "T1620 / T1059",
+      "nist_id": "SI-4",
+      "serial_id": "437",
+      "timestamp": "1797624179.728",
+      "uid": 1000,
+      "euid": 1000,
+      "pid": 10736,
+      "exe": "/usr/lib/cargo/bin/coreutils/chmod",
+      "summary": "Untrusted binary execution: /usr/lib/cargo/bin/coreutils/chmod (chmod +x /tmp/sim_beacon.sh)"
+    }
+  ]
+}

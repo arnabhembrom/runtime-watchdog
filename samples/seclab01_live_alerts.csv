@@ -1,0 +1,9 @@
+rule_id,severity,mitre_id,nist_id,serial_id,timestamp,uid,euid,pid,exe,summary
+RW-001,HIGH,T1620 / T1059,SI-4,364,1797624041.208,1000,1000,10283,/usr/lib/cargo/bin/coreutils/chmod,Untrusted binary execution: /usr/lib/cargo/bin/coreutils/chmod (chmod +x /tmp/sim_beacon.sh)
+RW-001,HIGH,T1620 / T1059,SI-4,365,1797624041.210,0,0,10284,/usr/lib/cargo/bin/coreutils/cat,Untrusted binary execution: /usr/lib/cargo/bin/coreutils/cat (cat /etc/audit/rules.d/audit.rules)
+RW-001,HIGH,T1620 / T1059,SI-4,411,1797624179.703,0,0,10712,/usr/lib/cargo/bin/coreutils/mktemp,Untrusted binary execution: /usr/lib/cargo/bin/coreutils/mktemp (mktemp /tmp/aurules.XXXXXXXX)
+RW-001,HIGH,T1620 / T1059,SI-4,412,1797624179.707,1000,0,10715,/usr/lib/cargo/bin/sudo,Untrusted binary execution: /usr/lib/cargo/bin/sudo (sudo auditctl -l)
+RW-003,CRITICAL,T1548.001,AC-6(5),412,1797624179.707,1000,0,10715,/usr/lib/cargo/bin/sudo,Privilege escalation uid=1000 -> euid=0 via /usr/lib/cargo/bin/sudo
+RW-001,HIGH,T1620 / T1059,SI-4,421,1797624179.712,0,0,10719,/usr/lib/cargo/bin/coreutils/ls,Untrusted binary execution: /usr/lib/cargo/bin/coreutils/ls (/bin/ls -1v /etc/audit/rules.d)
+RW-001,HIGH,T1620 / T1059,SI-4,430,1797624179.716,0,0,10723,/usr/lib/cargo/bin/coreutils/cat,Untrusted binary execution: /usr/lib/cargo/bin/coreutils/cat (cat /etc/audit/rules.d/audit.rules)
+RW-001,HIGH,T1620 / T1059,SI-4,437,1797624179.728,1000,1000,10736,/usr/lib/cargo/bin/coreutils/chmod,Untrusted binary execution: /usr/lib/cargo/bin/coreutils/chmod (chmod +x /tmp/sim_beacon.sh)

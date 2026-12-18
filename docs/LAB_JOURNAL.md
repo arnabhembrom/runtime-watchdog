@@ -21,3 +21,9 @@
 ## 2026-12-18 — Step 4: Behavior-Based Runtime Anomaly Rules (`anomaly_rules.py`)
 * **Theory & Framework Anchor:** Implemented deterministic runtime detection rules `RW-001` through `RW-006` mapped to `MITRE ATT&CK` (`T1620`, `T1059.004`, `T1548.001`, `T1071`, `T1070.002`, `T1571`) and `NIST SP 800-53` (`SI-4`, `AC-6`, `SC-7`, `AU-9`, `CM-7`), with spreadsheet formula-injection neutralization (`OWASP CWE-117`).
 * **Verification:** Compressed 4 simulated kernel events down to 3 high-signal alerts (`RW-001` untrusted `/tmp/payload`, `RW-004` outbound `nc` connect, and `RW-005` `audit.log` deletion) while filtering out benign `/usr/bin/ls` execution.
+
+---
+
+## 2026-12-19 — Step 5: Unified CLI (`cli.py`) & Live Two-VM Kernel `auditd` Dual-Hat Verification (`seclab01`)
+* **Live Testbed Execution:** Deployed `runtime-watchdog` to `seclab01` (`192.168.56.20`), enabled Linux `auditd` (`-S connect,bind,execve -F key=runtime_watchdog`), and parsed **228 live kernel events** into a 228-entry `SHA-256` hash-chained forensic ledger (`tip=17c0736fee5450ab...`).
+* **Real-World Calibration Finding:** Live kernel telemetry revealed Ubuntu's Rust `uutils-coreutils` binaries executing from `/usr/lib/cargo/bin/coreutils/`, leading to adding `/usr/lib/cargo/bin/` to `trusted_bin_prefixes` in `watchdog_policy.json` (and re-signing `watchdog_policy.sha256`) to eliminate false positives while preserving `[RW-003] CRITICAL` privilege escalation (`uid=1000 -> euid=0`) and `/tmp` execution detection.
