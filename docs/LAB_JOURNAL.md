@@ -15,3 +15,9 @@
 ## 2026-12-18 — Step 3: Tamper-Evident SHA-256 Hash-Chained Forensic Log (`hash_chain.py`)
 * **Theory & Framework Anchor:** Implemented cryptographic append-only hash chaining (`H_n = SHA256(H_{n-1} || canonical_json)`, `NIST SP 800-53 AU-9`, `SI-7`), constant-time digest verification (`hmac.compare_digest`), single-read TOCTOU prevention (`CWE-367`), symlink/regular-file enforcement (`CWE-22`, `CWE-59`), and bounded line caps (`CWE-400`).
 * **Dual-Hat Verification:** Confirmed clean 3-entry chain verification (`verify_hash_chain`) and simulated a Black Hat 1-word log edit (`bash` $\rightarrow$ `dash` at `seq=1`), triggering `ChainTamperError` immediately (`MITRE T1070.002`, `CWE-353`).
+
+---
+
+## 2026-12-18 — Step 4: Behavior-Based Runtime Anomaly Rules (`anomaly_rules.py`)
+* **Theory & Framework Anchor:** Implemented deterministic runtime detection rules `RW-001` through `RW-006` mapped to `MITRE ATT&CK` (`T1620`, `T1059.004`, `T1548.001`, `T1071`, `T1070.002`, `T1571`) and `NIST SP 800-53` (`SI-4`, `AC-6`, `SC-7`, `AU-9`, `CM-7`), with spreadsheet formula-injection neutralization (`OWASP CWE-117`).
+* **Verification:** Compressed 4 simulated kernel events down to 3 high-signal alerts (`RW-001` untrusted `/tmp/payload`, `RW-004` outbound `nc` connect, and `RW-005` `audit.log` deletion) while filtering out benign `/usr/bin/ls` execution.
