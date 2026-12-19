@@ -9,7 +9,7 @@ description = "Linux kernel auditd runtime syscall sensor with SHA-256 hash-chai
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-    {name = "Not Disclose"}
+    {name = "Arnab Hembrom"}
 ]
 dependencies = []
 
