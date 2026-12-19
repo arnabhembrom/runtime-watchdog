@@ -15,3 +15,6 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.scripts]
+runtime-watchdog = "runtime_watchdog.cli:main"
