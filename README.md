@@ -1,5 +1,7 @@
 # `runtime-watchdog` (v1.0.0)
 
+[![DOI](https://zenodo.org/badge/github/1503088460.svg)](https://doi.org/10.5281/zenodo.25427991)
+
 **Zero-Dependency Linux Kernel `auditd` Syscall Sensor, Cryptographic `SHA-256` Hash-Chained Forensic Logger & Behavior-Based `MITRE ATT&CK` Runtime Detector**
 
 `runtime-watchdog` is **Layer 3** of the neuro-symbolic defense stack (alongside `sec-audit-lab` and `net-db-sentinel`). It ingests synchronous Linux kernel `auditd` syscall telemetry (`execve`, `execveat`, `connect`, `bind`, `setuid`, `openat`, `unlinkat`), binds every normalized record into a tamper-evident `SHA-256` hash-chained forensic ledger (`NIST SP 800-53 AU-9`), and compresses high-volume OS telemetry (`> 96%` reduction) into sanitized, formula-safe alerts for local Small Language Model (`Ollama`) incident triage.
